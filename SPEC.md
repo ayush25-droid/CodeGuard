@@ -132,10 +132,10 @@ typedef struct {
 ---
 
 ## 4. Similarity Metric
-For two submissions $A$ and $B$, let $F(A)$ and $F(B)$ be their selected Winnowing fingerprint multisets/sets:
+For two submissions $A$ and $B$, let $F(A)$ and $F(B)$ be their **deduplicated sets** of selected Winnowing fingerprints:
 - **Containment / Jaccard Similarity:**
   $$\text{Jaccard}(A, B) = \frac{|F(A) \cap F(B)|}{|F(A) \cup F(B)|} \times 100\%$$
-- Computed directly from the **Hash Table** by querying each fingerprint of $A$ in $O(1)$ average time and tallying matching `sub_id` counts.
+- Computed directly from the **Hash Table** by querying each **unique** fingerprint of $A$ in $O(1)$ average time and counting each matching `sub_id` at most once per unique fingerprint (even if `ht_insert` recorded multiple positions `(sub_id, pos)` for repeated code blocks). This guarantees $\text{Jaccard}(A, B) \in [0\%, 100\%]$.
 
 ---
 
