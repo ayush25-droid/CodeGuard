@@ -62,29 +62,43 @@ Let $N$ = normalized token count of a file, $k$ = $k$-gram length, $w$ = Winnowi
 
 ```bash
 # Compile (pure C11, zero external libraries or STL containers)
-gcc -std=c11 -Wall -Wextra src/main.c src/normalizer.c src/deque.c src/hashtable.c src/similarity.c -o codeguard
+gcc -O2 -std=c11 -Wall -Wextra -Werror src/main.c src/normalizer.c src/deque.c src/hashtable.c src/similarity.c -o codeguard.exe
 
 # Run interactive menu-driven program
-./codeguard
+.\codeguard.exe
+
+# Run all unit tests + CLI edge-case suite
+powershell -ExecutionPolicy Bypass -File tests/run_edge_cases.ps1
+
+# Run O(N) vs O(N*w) & (k, w) perturbation benchmark
+gcc -O2 -std=c11 -Wall -Wextra -Werror tests/run_benchmark.c src/deque.c src/hashtable.c src/normalizer.c src/similarity.c -o run_benchmark.exe
+.\run_benchmark.exe
 ```
 
-### Sample Run *(Update with actual terminal output / screenshots in Phase 2)*
+### Sample Run *(Actual Output — Full Log in [docs/SAMPLE_RUN.txt](docs/SAMPLE_RUN.txt))*
 ```text
-=== CodeGuard: Winnowing Plagiarism Checker (k=5, w=4, threshold=60%) ===
-1. Register Submission (.c/.cpp)
-2. List Submissions
-3. Inspect Submission Fingerprints (Deque Trace)
-4. Check Submission vs Corpus
-5. Run All-Pairs Similarity Matrix
-6. Remove Submission
-7. Run O(N) Deque vs O(N*w) Naive Benchmark
-8. Settings & Exit
+=== CodeGuard: Winnowing Plagiarism Checker (k=5, w=4, tau=60.0%) ===
+> Choice: 2
+ID     Name                         Tokens   Hashes   Fingerprints
+-------------------------------------------------------------------
+1      s1_original.c                224      220      86
+2      s2_renamed.c                 224      220      86
+3      s3_formatted.c               224      220      86
+4      s4_independent.c             230      226      83
+HashTable -> unique_keys=124, total_occurrences=341, max_chain=2, load=0.0303
+
 > Choice: 4
-Enter Submission ID to check: 2 (s2_renamed.c)
-Matches found via Hash Table:
-  -> ID 1 (s1_original.c): 84.2% similarity (16/19 shared fingerprints) [FLAGGED]
-  -> ID 4 (s4_independent.c): 11.8% similarity (4/34 shared fingerprints) [CLEAN]
+Enter Submission ID to check: 1
+Matches for ID 1 (s1_original.c) [threshold=60.0%]:
+  -> ID 2    (s2_renamed.c            ): 100.00% (69 shared FPs) [FLAGGED]
+  -> ID 3    (s3_formatted.c          ): 100.00% (69 shared FPs) [FLAGGED]
+  -> ID 4    (s4_independent.c        ):  12.90% (16 shared FPs) [CLEAN]
 ```
+
+### Measured Benchmarks *(Full Tables in [docs/BENCHMARK_REPORT.md](docs/BENCHMARK_REPORT.md))*
+- **Runtime Scaling (`-O2`, $N=8000$, 400 reps):** Monotonic Deque stays invariant at **`68–99 ms`** across $w \in [4, 256]$, whereas Naive scan grows from `27 ms` ($w=4$) to **`1438 ms`** ($w=256$) — **`15.30x` speedup** (up to **`16.57x`** at $N=2000, w=256$).
+- **$(k, w)$ Perturbation Robustness (vs. `s1_original.c`):** Default `(5, 4)` achieves **`100.00%`** on renamed/reformatted copies, **`82.05%`** under dead-code insertion, and only **`12.90%`** on unrelated code (`s4_independent.c`).
+- **Hash Table Health (`HT_BUCKETS = 4099`):** At full capacity (`128` submissions, `10,912` occurrences, `3,968` unique keys), load factor is `0.9680` and `max_chain_len` is `6`.
 
 ---
 
@@ -97,10 +111,10 @@ Matches found via Hash Table:
 │   ├── normalizer.h/c   # Comment/whitespace stripper & rolling k-gram hasher
 │   ├── deque.h/c        # Custom array-backed Monotonic Deque & Winnowing
 │   ├── hashtable.h/c    # Custom separate-chaining Hash Table
-│   └── similarity.h/c   # Jaccard scoring & benchmark runner
-├── samples/             # Sample .c/.cpp submissions (original, renamed, formatted, independent)
-├── tests/               # Unit tests & edge-case verification scripts
-├── docs/                # PPT slides, benchmark CSVs & screenshots
+│   └── similarity.h/c   # Deduplicated Jaccard scoring
+├── samples/             # Sample .c submissions (original, renamed, formatted, independent)
+├── tests/               # test_ds.c, test_similarity.c, test_e2e.c, test_edge_cases.c, run_benchmark.c, run_edge_cases.ps1
+├── docs/                # BENCHMARK_REPORT.md, SAMPLE_RUN.txt, PPT slides
 ├── SPEC.md              # Architecture, contracts & scope
 ├── ROADMAP.md           # Phased milestones & verification commands
 ├── AI_LOG.md            # Mandatory AI usage & human verification log
@@ -113,4 +127,4 @@ Matches found via Hash Table:
 
 | Name | USN | Mode & Ownership |
 |---|---|---|
-| `<Your Name>` | `<Your USN>` | **Solo Developer** — Normalizer, Custom Monotonic Deque, Custom Chained Hash Table, Similarity Scorer, CLI & Tests |
+| `Ayush Aditya` | `<1DS25AI017>` | **Solo Developer** — Normalizer, Custom Monotonic Deque, Custom Chained Hash Table, Similarity Scorer, CLI & Tests |

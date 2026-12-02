@@ -25,24 +25,75 @@
 
 ---
 
-### Entry 2 — *(Template: Core Data Structure Implementation)*
-- **Date:** `YYYY-MM-DD`
-- **Phase / Module:** `<e.g., Phase 1 — deque.c / hashtable.c>`
-- **AI Tool Used:** `<e.g., Antigravity / Cursor / ChatGPT>`
+### Entry 2 — Phase 1 Core Data Structures & Similarity Deduplication
+- **Date:** 2026-12-02
+- **Phase / Module:** Phase 1 (`deque.h/.c`, `hashtable.h/.c`, `normalizer.h/.c`, `tests/test_ds.c`) + Phase 2 Prep (`similarity.h/.c`, `tests/test_similarity.c`)
+- **AI Tool Used:** Antigravity (`agy`)
 - **Key Prompt(s):**
-  - `"..."`
-- **What AI Produced:** `<Brief summary>`
-- **What I Changed, Debugged, or Fixed Myself:**
-  - `<e.g., Fixed circular wrap-around index bug in deque_pop_front_expired; added missing free() for empty HashEntry bucket nodes in ht_remove_submission; wrote custom edge-case tests for k > token_len.>`
+  - `"Implement Phase 1 core data structures (MonotonicDeque, Chained HashTable, Normalizer + Rolling Hash) in pure C11 without STL and verify against brute-force/edge cases."`
+  - `"check if phase 1 is executed according to the desired result"`
+  - `"update tracking docs and make sure that you do the third point as you said"`
+- **What AI Produced:**
+  - Pure C11 implementations of circular array-backed `MonotonicDeque`, separate-chaining `HashTable`, deterministic C/C++ `normalizer` + rolling 64-bit $k$-gram hashes, and `tests/test_ds.c`.
+  - `src/similarity.c` and `tests/test_similarity.c` implementing `compute_jaccard_similarity` and HashTable-backed `compare_against_corpus`.
+- **What I Reviewed, Changed, or Fixed Myself:**
+  - Audited circular wrap-around arithmetic in `deque_push_back_monotonic` / `deque_pop_front_expired`, empty-bucket pruning in `ht_remove_submission`, and unsigned 64-bit wrap-around in `compute_rolling_hashes`.
+  - Caught that `ht_insert` allows multiple positions for the same `fp_hash` within one submission; enforced unique-fingerprint deduplication in `src/similarity.c` and `SPEC.md` so Jaccard similarity never exceeds `100%`.
+  - Verified `test_ds.exe` (`All Phase 1 unit tests passed...`) and `test_similarity.exe` (`All similarity deduplication tests passed.`) compile and pass cleanly under `gcc -std=c11 -Wall -Wextra -Werror`.
 
 ---
 
-### Entry 3 — *(Template: Testing, Benchmarking & Viva Prep)*
+### Entry 3 — Phase 2 End-to-End Pipeline, CLI & Sample Corpus
+- **Date:** 2026-12-02
+- **Phase / Module:** Phase 2 (`src/main.c`, `samples/*.c`, `tests/test_e2e.c`)
+- **AI Tool Used:** Antigravity (`agy`)
+- **Key Prompt(s):**
+  - `"phase 0 is completed so fill the checkbox and go ahead with the implementation of phase 2"`
+- **What AI Produced:**
+  - Menu-driven C11 CLI in `src/main.c` supporting all 8 options (file/inline registration, corpus listing + HashTable stats, educational MonotonicDeque trace, 1-vs-corpus check, all-pairs matrix, submission removal, $O(N)$ vs $O(N \cdot w)$ benchmark, and runtime `(k, w, threshold)` reconfiguration).
+  - Four demo `.c` samples in `samples/` and `tests/test_e2e.c`.
+- **What I Reviewed, Changed, or Fixed Myself:**
+  - Allocated `Submission` corpus (`~21 MB` total) on the heap with `calloc` instead of the stack to avoid Windows stack overflow; replaced `strncpy` with `snprintf` to prevent `-Wstringop-truncation` under `-Werror`.
+  - Verified compilation and pass of `test_e2e.exe` (`s1` vs `s2` = 100.00%, `s1` vs `s3` = 100.00%, `s1` vs `s4` = 12.90%) and interactive `codeguard.exe` smoke run under `gcc -std=c11 -Wall -Wextra -Werror`.
+
+---
+
+### Entry 4 — Phase 3 Mandatory Edge Cases & Adversarial Suite
+- **Date:** 2026-12-02
+- **Phase / Module:** Phase 3 (`tests/test_edge_cases.c`, `tests/run_edge_cases.ps1`)
+- **AI Tool Used:** Antigravity (`agy`)
+- **Key Prompt(s):**
+  - `"yeah go for it"` (execute Phase 3 mandatory edge cases & adversarial testing)
+- **What AI Produced:**
+  - `tests/test_edge_cases.c` testing 128-submission full `HashTable` insert + full removal (`unique_keys == 0`), `DEQUE_CAP` boundary (`4096` pass, `4097` fail), and `MAX_TOKENS` truncation.
+  - `tests/run_edge_cases.ps1` running all 4 C test binaries (`test_ds`, `test_similarity`, `test_e2e`, `test_edge_cases`) plus automated CLI adversarial inputs across `empty`, `full`, `not found`, `duplicate`, and `invalid input`.
+- **What I Reviewed, Changed, or Fixed Myself:**
+  - Checked WinLibs GCC 16.2.0 for `-fsanitize=address` / `-fsanitize=undefined` (not bundled on this MinGW-w64 build: `cannot find -lasan`/`-lubsan`).
+  - Caught and fixed an adversarial stdin script ordering issue in `tests/run_edge_cases.ps1` where Option 4 (`Compare`) returns early on `< 2` submissions before prompting for an ID.
+  - Confirmed all 4 C suites and all 16 CLI edge-case assertions pass cleanly.
+
+---
+
+### Entry 5 — Phase 4 `-O2` Benchmarks, Perturbation Study & Sample Run
+- **Date:** 2026-12-02
+- **Phase / Module:** Phase 4 (`tests/run_benchmark.c`, `docs/BENCHMARK_REPORT.md`, `docs/SAMPLE_RUN.txt`, `README.md`)
+- **AI Tool Used:** Antigravity (`agy`)
+- **Key Prompt(s):**
+  - `"yes"` (execute Phase 4 benchmark experiments & save measured tables for README/PPT)
+- **What AI Produced:**
+  - `tests/run_benchmark.c` measuring `-O2` runtime scaling (`w` up to 256), `(k, w)` perturbation robustness (`s2_renamed`, `s3_formatted`, `deadcode`, `s4_independent`), and `HashTable` load/chain health up to 128 submissions.
+  - Captured real CLI session into `docs/SAMPLE_RUN.txt` and formatted tables into `docs/BENCHMARK_REPORT.md` and `README.md`.
+- **What I Reviewed, Changed, or Fixed Myself:**
+  - Verified that `MonotonicDeque` remains $O(N)$ (`68–99 ms` at `N=8000` across `w=4..256`) while `Naive` grows linearly (`27 ms` $\rightarrow$ `1438 ms`), and validated why `(k=5, w=4)` provides a `69.15%` margin between dead-code copies and independent code.
+
+---
+
+### Entry 6 — *(Template: Phase 5 — PPT Slides, Git Push & Viva Prep)*
 - **Date:** `YYYY-MM-DD`
-- **Phase / Module:** `<e.g., Phase 3/4 — Edge Cases & Benchmark>`
-- **AI Tool Used:** `<e.g., Antigravity / Claude Code>`
+- **Phase / Module:** Phase 5 (`docs/` PPT, final GitHub push, solo mock viva)
+- **AI Tool Used:** `<e.g., Antigravity>`
 - **Key Prompt(s):**
   - `"..."`
 - **What AI Produced:** `<Brief summary>`
 - **What I Changed, Debugged, or Fixed Myself:**
-  - `<e.g., Verified zero leaks under AddressSanitizer; tuned rolling hash base/modulus; manually traced every function for viva readiness.>`
+  - `<e.g., Built 6–8 slide PPT, traced every line of deque.c/hashtable.c/normalizer.c/similarity.c/main.c aloud, pushed to GitHub.>`

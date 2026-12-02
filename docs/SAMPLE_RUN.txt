@@ -1,0 +1,69 @@
+=== CodeGuard: Winnowing Plagiarism Checker (k=5, w=4, tau=60.0%) ===
+1. Register Submission (.c/.cpp or inline)
+2. List Submissions & HashTable Stats
+3. Inspect Submission Fingerprints (Deque Trace)
+4. Check Submission vs Corpus
+5. All-Pairs Similarity Matrix
+6. Remove Submission
+7. Run O(N) Deque vs O(N*w) Naive Benchmark
+8. Configure (k, w, threshold) / Exit
+0. Exit cleanly
+> Choice: 1
+Enter Submission ID (1..999999): 1
+Enter Submission label/filename (e.g., s1_original.c): s1_original.c
+Source: [1] Load .c/.cpp file  [2] Paste code inline: 1
+Enter file path: samples/s1_original.c
+Registered ID 1 (s1_original.c): 224 tokens -> 220 k-grams -> 86 fingerprints.
+
+> Choice: 1
+Enter Submission ID (1..999999): 2
+Enter Submission label/filename (e.g., s1_original.c): s2_renamed.c
+Source: [1] Load .c/.cpp file  [2] Paste code inline: 1
+Enter file path: samples/s2_renamed.c
+Registered ID 2 (s2_renamed.c): 224 tokens -> 220 k-grams -> 86 fingerprints.
+
+> Choice: 1
+Enter Submission ID (1..999999): 3
+Enter Submission label/filename (e.g., s1_original.c): s3_formatted.c
+Source: [1] Load .c/.cpp file  [2] Paste code inline: 1
+Enter file path: samples/s3_formatted.c
+Registered ID 3 (s3_formatted.c): 224 tokens -> 220 k-grams -> 86 fingerprints.
+
+> Choice: 1
+Enter Submission ID (1..999999): 4
+Enter Submission label/filename (e.g., s1_original.c): s4_independent.c
+Source: [1] Load .c/.cpp file  [2] Paste code inline: 1
+Enter file path: samples/s4_independent.c
+Registered ID 4 (s4_independent.c): 230 tokens -> 226 k-grams -> 83 fingerprints.
+
+> Choice: 2
+ID     Name                         Tokens   Hashes   Fingerprints
+-------------------------------------------------------------------
+1      s1_original.c                224      220      86          
+2      s2_renamed.c                 224      220      86          
+3      s3_formatted.c               224      220      86          
+4      s4_independent.c             230      226      83          
+HashTable -> unique_keys=124, total_occurrences=341, max_chain=2, load=0.0303
+
+> Choice: 4
+Enter Submission ID to check: 1
+Matches for ID 1 (s1_original.c) [threshold=60.0%]:
+  -> ID 2    (s2_renamed.c            ): 100.00% (69 shared FPs) [FLAGGED]
+  -> ID 3    (s3_formatted.c          ): 100.00% (69 shared FPs) [FLAGGED]
+  -> ID 4    (s4_independent.c        ):  12.90% (16 shared FPs) [CLEAN]
+
+> Choice: 5
+All-Pairs Jaccard Similarity (%) [threshold=60.0%]:
+ID      1        2        3        4        
+1       100.0    100.0    100.0    12.9     
+2       100.0    100.0    100.0    12.9     
+3       100.0    100.0    100.0    12.9     
+4       12.9     12.9     12.9     100.0    
+
+Flagged Pairs (>= 60.0%):
+  [FLAGGED] ID 1 (s1_original.c) <-> ID 2 (s2_renamed.c): 100.00% (69 shared FPs)
+  [FLAGGED] ID 1 (s1_original.c) <-> ID 3 (s3_formatted.c): 100.00% (69 shared FPs)
+  [FLAGGED] ID 2 (s2_renamed.c) <-> ID 3 (s3_formatted.c): 100.00% (69 shared FPs)
+
+> Choice: 0
+Memory freed cleanly. Goodbye!
