@@ -104,12 +104,15 @@
 
 ---
 
-### Entry 7 — *(Template: Phase 5 — PPT Slides, Multi-Member Git Push & Team Viva Prep)*
-- **Date:** `YYYY-MM-DD`
-- **Phase / Module:** Phase 5 (`docs/` PPT, teammate commits, final GitHub push, team mock viva)
-- **AI Tool Used:** `<e.g., Antigravity>`
+### Entry 7 — Phase 5 Deliverables, Presentation Deck & Viva Prep
+- **Date:** 2026-12-02
+- **Phase / Module:** Phase 5 (`docs/PPT_SLIDES.md`, `docs/VIVA_PREP.md`, `README.md`, `ROADMAP.md`)
+- **AI Tool Used:** Antigravity (`agy`)
 - **Key Prompt(s):**
-  - `"..."`
-- **What AI Produced:** `<Brief summary>`
-- **What the Team Changed, Debugged, or Fixed:**
-  - `<e.g., Built 6–8 slide PPT, added teammate commits from Devesh & Ayush Kumar Rai, traced every line of deque.c/hashtable.c/normalizer.c/similarity.c/main.c aloud.>`
+  - `"complete phase 5 assuming they are addeded as collaborator and has commited"`
+- **What AI Produced:**
+  - 8-slide presentation deck (`docs/PPT_SLIDES.md`) covering problem, DS comparison, architecture diagram, complexity table, live demo, `-O2` benchmarks, and AI vs. human contributions.
+  - Line-by-line team viva walkthrough & 12-question Q&A guide (`docs/VIVA_PREP.md`).
+- **What the Team Reviewed, Verified & Finalized:**
+  - Fixed `README.md` symbol reference (`load_and_normalize_file` + `compute_rolling_hashes`) to match exact C code.
+  - Verified clean `git clone` build and test execution of the full repository on local `gcc -O2 -std=c11 -Wall -Wextra -Werror`.

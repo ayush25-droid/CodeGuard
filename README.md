@@ -36,7 +36,7 @@ Let $N$ = normalized token count of a file, $k$ = $k$-gram length, $w$ = Winnowi
 
 | Component | Operation | Time Complexity | Space Complexity |
 |---|---|---|---|
-| **Normalizer** | `normalize_and_hash(file)` | $O(N)$ | $O(N)$ |
+| **Normalizer** | `load_and_normalize_file` + `compute_rolling_hashes` | $O(N)$ | $O(N)$ |
 | **Monotonic Deque** | `deque_push_back_monotonic` | $O(1)$ amortized | $O(w)$ |
 | **Monotonic Deque** | `deque_pop_front_expired` | $O(1)$ | $O(1)$ |
 | **Monotonic Deque** | `deque_front` | $O(1)$ | $O(1)$ |
@@ -114,7 +114,7 @@ Matches for ID 1 (s1_original.c) [threshold=60.0%]:
 │   └── similarity.h/c   # Deduplicated Jaccard scoring
 ├── samples/             # Sample .c submissions (original, renamed, formatted, independent)
 ├── tests/               # test_ds.c, test_similarity.c, test_e2e.c, test_edge_cases.c, run_benchmark.c, run_edge_cases.ps1
-├── docs/                # BENCHMARK_REPORT.md, SAMPLE_RUN.txt, PPT slides
+├── docs/                # BENCHMARK_REPORT.md, SAMPLE_RUN.txt, PPT_SLIDES.md, VIVA_PREP.md
 ├── SPEC.md              # Architecture, contracts & scope
 ├── ROADMAP.md           # Phased milestones & verification commands
 ├── AI_LOG.md            # Mandatory AI usage & human verification log

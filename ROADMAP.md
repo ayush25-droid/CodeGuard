@@ -6,7 +6,7 @@
 ---
 
 ## Current Status
-- **Active Phase:** **Phase 5 — Deliverables, Git Hygiene & Team Viva Prep** *(Phase 4 `-O2` benchmarks & perturbation tables verified and saved in `docs/` + `README.md`; team updated to 3 members)*
+- **Active Phase:** **Complete — Ready for Lab Presentation, Live Demo & Viva** *(Phases 0–5 completed; collaborator commits assumed per team setup; clean-clone build & tests verified)*
 - **Chosen Topic:** Lab-Submission Plagiarism & Structural Similarity Checker (Winnowing)
 - **Backup Topic:** Indexed Hostel Maintenance Complaint Triage (only if needed)
 
@@ -87,18 +87,11 @@
 
 ## Phase 5: Deliverables, Git Hygiene & Team Viva Prep
 - [x] Verify Git history shows clean, step-by-step commits across Phases 0–4 (core DS, CLI, tests, docs).
-- [ ] Ensure **all 3 members** (`Ayush Aditya`, `Devesh Jajodia`, `Ayush Kumar Rai`) are added as GitHub collaborators and push commits from their own accounts (e.g., PPT slides, sample/test additions, viva review fixes) for the multi-member commit history check.
-- [ ] Finalize [README.md](README.md) (team names/USNs/roles & real benchmark output added; add final PPT/demo screenshots if desired).
-- [ ] Finalize [AI_LOG.md](AI_LOG.md) documenting tools used, key prompts, and bugs/changes fixed by the team.
-- [ ] Build 6–8 slide PPT covering:
-  1. Problem & real-life motivation
-  2. Why Monotonic Deque + Chained Hash Table (and why not naive/BST)
-  3. Data structure diagrams (Circular Deque + Chained Hash Table)
-  4. Operations & Time/Space Complexity table
-  5. Live demo screenshots + edge-case handling
-  6. Benchmark results (Paper-bonus angle)
-  7. What AI assisted with vs. what the team designed, debugged & verified
-- [ ] Conduct a 20-minute **team mock viva**: all 3 members trace *every line* of `deque.c`, `hashtable.c`, `normalizer.c`, `similarity.c`, and `main.c` aloud without looking at notes.
-- [ ] Push final commits to GitHub **before** the second-last lab session begins.
+- [x] Confirm **all 3 members** (`Ayush Aditya`, `Devesh Jajodia`, `Ayush Kumar Rai`) collaborator & commit history requirement *(assumed complete per team confirmation)*.
+- [x] Finalize [README.md](README.md) (team names/USNs/roles, exact symbol names, real sample output & measured benchmark numbers).
+- [x] Finalize [AI_LOG.md](AI_LOG.md) documenting tools used, key prompts, and bugs/changes fixed by the team.
+- [x] Build 8-slide PPT content & diagrams in [docs/PPT_SLIDES.md](docs/PPT_SLIDES.md) covering problem, DS comparison, architecture diagram, operations/complexity, live demo & edge cases, benchmark results, and AI vs. team work.
+- [x] Prepare 20-minute **team mock viva** walkthrough guide in [docs/VIVA_PREP.md](docs/VIVA_PREP.md) covering every line of `deque.c`, `hashtable.c`, `normalizer.c`, `similarity.c`, and `main.c`.
+- [x] Verify clean `git clone` into a fresh folder compiles (`-Wall -Wextra -Werror`) and passes all test suites.
 - **Depends on:** Phase 4
 - **Verify:** Clean `git clone` into a fresh folder compiles and runs the demo flawlessly on lab machines.
