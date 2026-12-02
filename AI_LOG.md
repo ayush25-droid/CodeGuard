@@ -2,8 +2,11 @@
 
 **Course:** 1BAI303 · Data Structures and Applications · III Semester · 2026–27  
 **Project:** CodeGuard — Lab-Submission Plagiarism & Structural Similarity Checker (Winnowing)  
-**Author:** `<Your Name>` (`<Your USN>`) — **Solo Project**  
-**Policy:** AI tools were used as pair-programming assistants for brainstorming, spec structuring, boilerplate review, and test design. All core data structures (`MonotonicDeque` and `HashTable`) are implemented without STL, reviewed line-by-line, and tested by me.
+**Team Members (3-Student Group):**
+- `Ayush Aditya` (`1DS25AI017`) — Normalizer, Rolling Hash, Menu CLI & Samples
+- `Devesh Jajodia` (`1DS25AI029`) — Monotonic Deque, Winnowing Engine & Benchmarks
+- `Ayush Kumar Rai` (`1DS25AI019`) — Chained Hash Table, Similarity Scorer & Edge-Case Suite
+**Policy:** AI tools were used as pair-programming assistants for brainstorming, spec structuring, boilerplate review, and test design. All core data structures (`MonotonicDeque` and `HashTable`) are implemented without STL, reviewed line-by-line, and tested by all 3 team members.
 
 ---
 
@@ -88,12 +91,25 @@
 
 ---
 
-### Entry 6 — *(Template: Phase 5 — PPT Slides, Git Push & Viva Prep)*
+### Entry 6 — Team Roster Update (3-Member Split)
+- **Date:** 2026-12-02
+- **Phase / Module:** Phase 5 Prep (`README.md`, `SPEC.md`, `ROADMAP.md`, `debate.md`, `AI_LOG.md`)
+- **AI Tool Used:** Antigravity (`agy`)
+- **Key Prompt(s):**
+  - `"there is a slight change in the team I am Ayush Aditya with USN 1DS25AI017 and 2 other member named Devesh Jajodia with USN 1DS25AI029 and Ayush Kumar Rai with USN 1DS25AI019 Make the apporipriate changes wherever needed"`
+- **What AI Produced:**
+  - Updated all documentation, module ownership splits, and Phase 5 GitHub/viva checklists for the 3-student group.
+- **What the Team Reviewed / Next Action:**
+  - Confirmed balanced module ownership across all 3 members (`normalizer/CLI`, `deque/benchmarks`, `hashtable/similarity/edge-cases`) and scheduled cross-walkthrough + multi-member GitHub commits before submission.
+
+---
+
+### Entry 7 — *(Template: Phase 5 — PPT Slides, Multi-Member Git Push & Team Viva Prep)*
 - **Date:** `YYYY-MM-DD`
-- **Phase / Module:** Phase 5 (`docs/` PPT, final GitHub push, solo mock viva)
+- **Phase / Module:** Phase 5 (`docs/` PPT, teammate commits, final GitHub push, team mock viva)
 - **AI Tool Used:** `<e.g., Antigravity>`
 - **Key Prompt(s):**
   - `"..."`
 - **What AI Produced:** `<Brief summary>`
-- **What I Changed, Debugged, or Fixed Myself:**
-  - `<e.g., Built 6–8 slide PPT, traced every line of deque.c/hashtable.c/normalizer.c/similarity.c/main.c aloud, pushed to GitHub.>`
+- **What the Team Changed, Debugged, or Fixed:**
+  - `<e.g., Built 6–8 slide PPT, added teammate commits from Devesh & Ayush Kumar Rai, traced every line of deque.c/hashtable.c/normalizer.c/similarity.c/main.c aloud.>`

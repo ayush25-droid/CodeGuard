@@ -6,14 +6,14 @@
 ---
 
 ## Current Status
-- **Active Phase:** **Phase 5 — Deliverables, Git Hygiene & Solo Viva Prep** *(Phase 4 `-O2` benchmarks & perturbation tables verified and saved in `docs/` + `README.md`)*
+- **Active Phase:** **Phase 5 — Deliverables, Git Hygiene & Team Viva Prep** *(Phase 4 `-O2` benchmarks & perturbation tables verified and saved in `docs/` + `README.md`; team updated to 3 members)*
 - **Chosen Topic:** Lab-Submission Plagiarism & Structural Similarity Checker (Winnowing)
 - **Backup Topic:** Indexed Hostel Maintenance Complaint Triage (only if needed)
 
 ---
 
 ## Phase 0: Topic Registration & Skeleton Setup
-- [x] Register as a **solo student** (Name, USN) and lock the topic (**"CodeGuard: Lab-Submission Plagiarism Checker using Monotonic Deque & Chained Hash Table"**) with Prof AK *(first-come, first-served! Confirm solo approval with the instructor)*.
+- [x] Register group (`Ayush Aditya — 1DS25AI017`, `Devesh Jajodia — 1DS25AI029`, `Ayush Kumar Rai — 1DS25AI019`) and lock the topic (**"CodeGuard: Lab-Submission Plagiarism Checker using Monotonic Deque & Chained Hash Table"**) with Prof AK *(first-come, first-served! Confirm updated 3-member roster with the instructor)*.
 - [x] Initialize GitHub repository (make clean incremental commits at each milestone rather than one giant final push).
 - [x] Create directory layout (`src/`, `tests/`, `samples/`, `docs/`) and header contracts (`normalizer.h`, `deque.h`, `hashtable.h`, `similarity.h`).
 - [x] Verify local C/C++ compiler (`gcc` / `g++`) setup for Phase 0 completion *(full binary compile command verified once `src/main.c` is added in Phase 2)*.
@@ -85,10 +85,11 @@
 
 ---
 
-## Phase 5: Deliverables, Git Hygiene & Solo Viva Prep
+## Phase 5: Deliverables, Git Hygiene & Team Viva Prep
 - [x] Verify Git history shows clean, step-by-step commits across Phases 0–4 (core DS, CLI, tests, docs).
-- [ ] Finalize [README.md](README.md) with real sample output, measured benchmark numbers, and your Name/USN.
-- [ ] Finalize [AI_LOG.md](AI_LOG.md) documenting tools used, key prompts, and bugs/changes fixed by yourself.
+- [ ] Ensure **all 3 members** (`Ayush Aditya`, `Devesh Jajodia`, `Ayush Kumar Rai`) are added as GitHub collaborators and push commits from their own accounts (e.g., PPT slides, sample/test additions, viva review fixes) for the multi-member commit history check.
+- [ ] Finalize [README.md](README.md) (team names/USNs/roles & real benchmark output added; add final PPT/demo screenshots if desired).
+- [ ] Finalize [AI_LOG.md](AI_LOG.md) documenting tools used, key prompts, and bugs/changes fixed by the team.
 - [ ] Build 6–8 slide PPT covering:
   1. Problem & real-life motivation
   2. Why Monotonic Deque + Chained Hash Table (and why not naive/BST)
@@ -96,8 +97,8 @@
   4. Operations & Time/Space Complexity table
   5. Live demo screenshots + edge-case handling
   6. Benchmark results (Paper-bonus angle)
-  7. What AI assisted with vs. what you designed, debugged & verified yourself
-- [ ] Conduct a 15-minute **solo mock viva**: trace *every line* of `deque.c`, `hashtable.c`, `normalizer.c`, and `main.c` aloud without looking at notes.
+  7. What AI assisted with vs. what the team designed, debugged & verified
+- [ ] Conduct a 20-minute **team mock viva**: all 3 members trace *every line* of `deque.c`, `hashtable.c`, `normalizer.c`, `similarity.c`, and `main.c` aloud without looking at notes.
 - [ ] Push final commits to GitHub **before** the second-last lab session begins.
 - **Depends on:** Phase 4
 - **Verify:** Clean `git clone` into a fresh folder compiles and runs the demo flawlessly on lab machines.

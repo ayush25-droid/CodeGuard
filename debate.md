@@ -229,9 +229,9 @@ STATUS: DONE
 - **Chosen Topic:** **Lab-Submission Plagiarism & Structural Similarity Checker (Winnowing)** — selected by 2–1 majority vote (`agy`, `Agy`) over `pi`'s Hostel Triage pick. Avoids first-come registration collisions on PDF topics, uses 100% syllabus data structures with array/simple-chaining safety, and provides a genuine empirical research-paper angle via $(k, w)$ perturbation benchmarks. *(Keep the C/C++ token normalizer minimal and deterministic so the Monotonic Deque and Chained Hash Table remain the unmistakable heart of the program.)*
 - **Core Data Structure(s):** **Custom Array-Backed Monotonic Deque** ($O(n)$ sliding-window minimum fingerprint extraction) + **Custom Chained Hash Table** ($O(1)$ average fingerprint indexing, collision tracking, duplicate detection, and pairwise similarity lookup), implemented from scratch in C/C++ with **zero STL containers**.
 - **Backup Topic:** **Indexed Hostel Maintenance Complaint Triage & Auto-Escalation** (**Array-Backed Min-Heap + Custom Chained Hash Table storing `heap_index`**) — unanimous strong fallback (`pi` Primary, `agy` & `Agy` Backup).
-- **Project Mode (Updated):** **Solo (1 student)** — single owner builds all modules sequentially, maintains clean incremental Git commits per phase, and keeps the codebase compact (~450–600 lines) so every line is easy to explain in the viva. *(Note: Confirm solo registration with Prof AK when registering the topic.)*
-  - **Solo Build Sequence:**
-    1. **Module 1 — Monotonic Deque Engine:** Custom array-backed `MonotonicDeque` + $O(n)$ Winnowing fingerprint selector (`empty`/`full` guards).
-    2. **Module 2 — Chained Hash Table:** Custom separate-chaining `HashTable` (`insert`, `search`, `remove`, load/collision metrics, `duplicate`/`not found`/`full` guards).
-    3. **Module 3 — Input, Normalizer & CLI:** Minimal deterministic C/C++ token normalizer, rolling $k$-gram hashes, pairwise similarity scorer, and menu-driven CLI.
+- **Team Role Split (Updated — 3 Members):**
+  - **Ayush Aditya (`1DS25AI017`):** Minimal deterministic C/C++ token normalizer, rolling $k$-gram hash generator, menu-driven CLI (`src/normalizer.h/.c`, `src/main.c`, `samples/`).
+  - **Devesh Jajodia (`1DS25AI029`):** Custom array-backed `MonotonicDeque` + $O(n)$ Winnowing fingerprint selector & benchmark suite (`src/deque.h/.c`, `tests/test_ds.c`, `tests/run_benchmark.c`).
+  - **Ayush Kumar Rai (`1DS25AI019`):** Custom separate-chaining `HashTable`, deduplicated Jaccard similarity scorer & edge-case suite (`src/hashtable.h/.c`, `src/similarity.h/.c`, `tests/test_similarity.c`, `tests/test_edge_cases.c`).
+  - *(Note: Confirm the updated 3-member roster with Prof AK and ensure all 3 members push commits and review every line for the viva.)*
 - **Next Files to Generate:** `SPEC.md`, `ROADMAP.md`, `README.md`, `AI_LOG.md` (Generated)

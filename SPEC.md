@@ -3,7 +3,7 @@
 **Course:** 1BAI303 · Data Structures and Applications · III Semester · 2026–27  
 **Language:** C (C11) or C++ (C++17) — **strictly NO STL containers or library collections** (`std::vector`, `std::deque`, `std::list`, `std::unordered_map`, `std::map`, `std::set`, etc. are forbidden for all core structures; use raw structs, fixed/dynamic arrays, and manual linked nodes).  
 **Interface:** Menu-driven CLI program  
-**Project Mode:** Solo (1 student — single owner across all modules; see Section 7 for build order & viva scope)
+**Team Size:** 3 students — Ayush Aditya (`1DS25AI017`), Devesh Jajodia (`1DS25AI029`), Ayush Kumar Rai (`1DS25AI019`) (see Section 7 for module ownership & viva split)
 
 ---
 
@@ -159,16 +159,14 @@ Built-in Benchmark Mode (Menu Option 7) measures and prints:
 
 ---
 
-## 7. Solo Build Order & Viva Mastery Plan
+## 7. Team Ownership Split & Viva Mastery Plan
 
-> **PDF Rule:** You must explain **every line** of your program in the viva and maintain clean Git commit history. Because this is a **solo project**, keep every module tight, readable (~450–600 total lines of C), and free of unnecessary boilerplate.
+> **PDF Rule:** Every member must commit to GitHub and explain **every line** of the codebase in the viva. Keep every module tight and hold a team cross-walkthrough before the second-last lab.
 
-### Recommended Solo Build Order
-1. **Stage 1 — Custom `MonotonicDeque` (`src/deque.h/.c`):**
-   - Circular array-backed `MonotonicDeque`, $O(n)$ Winnowing minimum selection, `isEmpty`/`isFull` guards, plus a small naive $O(n \cdot w)$ baseline for correctness & timing comparison.
-2. **Stage 2 — Custom Chained `HashTable` (`src/hashtable.h/.c`):**
-   - Separate-chaining `HashTable` (`insert`, `search`, `remove_submission`, `free_all`), collision/load stats, `duplicate`/`not found` guards.
-3. **Stage 3 — Minimal Normalizer & Rolling Hash (`src/normalizer.h/.c`):**
-   - File loading, comment/whitespace stripping, deterministic token mapping (~60–80 lines), rolling polynomial $k$-gram hashing, `empty`/`full`/`not found` file validation.
-4. **Stage 4 — Similarity Scorer & Menu-Driven CLI (`src/similarity.h/.c`, `src/main.c`):**
-   - Jaccard similarity scorer, 8-option menu CLI, `invalid input` guards, and clean memory teardown on exit.
+### 3-Member Ownership Split
+1. **Ayush Aditya (`1DS25AI017`) — Input, Normalizer, Rolling Hash & Menu CLI (`src/normalizer.h/.c`, `src/main.c`, `samples/`):**
+   - File loading, comment/whitespace stripping, deterministic token mapping, rolling polynomial $k$-gram hashing, 8-option menu CLI, and `empty`/`not found`/`invalid input` validation.
+2. **Devesh Jajodia (`1DS25AI029`) — Custom `MonotonicDeque`, Winnowing Engine & Benchmarks (`src/deque.h/.c`, `tests/test_ds.c`, `tests/run_benchmark.c`):**
+   - Circular array-backed `MonotonicDeque`, $O(n)$ Winnowing minimum selection, `isEmpty`/`isFull` guards, naive $O(n \cdot w)$ baseline & $(k, w)$ perturbation benchmarks.
+3. **Ayush Kumar Rai (`1DS25AI019`) — Custom Chained `HashTable`, Similarity Scorer & Edge-Case Suite (`src/hashtable.h/.c`, `src/similarity.h/.c`, `tests/test_similarity.c`, `tests/test_edge_cases.c`):**
+   - Separate-chaining `HashTable` (`insert`, `search`, `remove_submission`, `free_all`), deduplicated Jaccard similarity scorer, collision/load stats, and `duplicate`/`full` verification.

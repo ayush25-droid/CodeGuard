@@ -123,8 +123,10 @@ Matches for ID 1 (s1_original.c) [threshold=60.0%]:
 
 ---
 
-## 7. Author & Project Details *(Fill in Your Name & USN)*
+## 7. Team Members & Roles
 
-| Name | USN | Mode & Ownership |
+| Name | USN | Module Ownership (Viva & GitHub) |
 |---|---|---|
-| `Ayush Aditya` | `<1DS25AI017>` | **Solo Developer** — Normalizer, Custom Monotonic Deque, Custom Chained Hash Table, Similarity Scorer, CLI & Tests |
+| `Ayush Aditya` | `1DS25AI017` | Token Normalizer, Rolling $k$-Gram Hasher, Menu-Driven CLI & Demo Samples (`src/normalizer.h/.c`, `src/main.c`, `samples/`) |
+| `Devesh Jajodia` | `1DS25AI029` | Custom Array-Backed Monotonic Deque, Winnowing Engine & Benchmarks (`src/deque.h/.c`, `tests/test_ds.c`, `tests/run_benchmark.c`) |
+| `Ayush Kumar Rai` | `1DS25AI019` | Custom Separate-Chaining Hash Table, Deduplicated Similarity Scorer & Edge-Case Suite (`src/hashtable.h/.c`, `src/similarity.h/.c`, `tests/test_similarity.c`, `tests/test_edge_cases.c`) |
